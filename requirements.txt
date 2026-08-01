@@ -4,10 +4,9 @@ langchain-community
 langchain-groq
 langchain-core
 langchain-text-splitters
-langchain-huggingface
 langgraph
 faiss-cpu
-sentence-transformers
+fastembed
 pypdf
 python-dotenv
 huggingface-hub
