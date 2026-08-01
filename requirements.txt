@@ -1,14 +1,22 @@
-gradio
-langchain
-langchain-community
-langchain-huggingface
-langchain-groq
-langchain-core
-langchain-text-splitters
-langgraph
-faiss-cpu
-fastembed
-pypdf
-python-dotenv
-huggingface-hub
-sentence-transformers
+# --- Core app / UI -----------------------------------------------------
+gradio>=5.0,<6.0
+python-dotenv>=1.0,<2.0
+
+# --- LLM (Groq) ---------------------------------------------------------
+langchain>=1.0,<2.0
+langchain-core>=1.0,<2.0
+langchain-groq>=1.0,<2.0
+
+# --- RAG: document loading, splitting, vector store ---------------------
+langchain-community>=0.4,<0.5
+langchain-text-splitters>=1.0,<2.0
+pypdf>=6.0,<7.0
+faiss-cpu>=1.9,<2.0
+
+# --- Embeddings ----------------------------------------------------------
+# FastEmbed uses ONNX Runtime instead of PyTorch/sentence-transformers,
+# which is the single biggest RAM saving in this app (no torch in the
+# dependency tree at all). Do NOT add langchain-huggingface / torch /
+# sentence-transformers back in — that combination is what caused the
+# Out of Memory errors on Render's free tier.
+fastembed>=0.8,<0.9
