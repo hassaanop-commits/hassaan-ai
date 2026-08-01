@@ -53,6 +53,18 @@ if not GROQ_API_KEY:
         "Environment tab. Locally, put GROQ_API_KEY=... in a .env file."
     )
 
+# Single shared username/password for the whole site (Gradio's built-in
+# HTTP-style login screen). Same pattern as GROQ_API_KEY: read from the
+# environment so the credentials never live in source control.
+APP_USERNAME = os.getenv("APP_USERNAME")
+APP_PASSWORD = os.getenv("APP_PASSWORD")
+if not APP_USERNAME or not APP_PASSWORD:
+    raise ValueError(
+        "APP_USERNAME and/or APP_PASSWORD not found. On Render, add both "
+        "under the service's Environment tab. Locally, put "
+        "APP_USERNAME=... and APP_PASSWORD=... in a .env file."
+    )
+
 DOCS_DIR = "documents"
 INDEX_DIR = "faiss_index"
 MANIFEST_PATH = os.path.join(INDEX_DIR, "manifest.json")
@@ -651,8 +663,15 @@ with gr.Blocks(
 # ---------------------------------------------------------------------------
 # server_name="0.0.0.0" makes the app reachable from outside the container
 # (required by Render, harmless everywhere else). PORT is injected by
-# Render; falls back to Gradio's default 7860 locally.
+# Render; falls back to Gradio's default 7860 locally. auth=(...) puts a
+# login screen in front of the entire app, using the shared credentials
+# from APP_USERNAME / APP_PASSWORD.
 PORT = int(os.environ.get("PORT", 7860))
 
 if __name__ == "__main__":
-    demo.queue().launch(server_name="0.0.0.0", server_port=PORT)
+    demo.queue().launch(
+        server_name="0.0.0.0",
+        server_port=PORT,
+        auth=(APP_USERNAME, APP_PASSWORD),
+        auth_message="🦇 Hassaan AI — please sign in to continue.",
+    )
