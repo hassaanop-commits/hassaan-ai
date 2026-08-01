@@ -1,0 +1,15 @@
+# Environment / secrets
+.env
+
+# Runtime-generated data (rebuilt automatically on first run)
+hassaan_memory.db
+documents/
+faiss_index/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
