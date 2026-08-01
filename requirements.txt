@@ -1,6 +1,7 @@
 gradio
 langchain
 langchain-community
+langchain-huggingface
 langchain-groq
 langchain-core
 langchain-text-splitters
@@ -10,3 +11,4 @@ fastembed
 pypdf
 python-dotenv
 huggingface-hub
+sentence-transformers
