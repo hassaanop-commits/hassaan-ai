@@ -22,7 +22,6 @@ import os
 import shutil
 import sqlite3
 import threading
-import uuid
 
 from dotenv import load_dotenv
 
